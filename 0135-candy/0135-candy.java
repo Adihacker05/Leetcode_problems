@@ -1,51 +1,35 @@
 class Solution {
     public int candy(int[] rat) {
-        int l=rat.length;
-        int left [] = new int[l];
-        int rig [] = new int[l];
-        int can=0;
-        for(int i=0 ; i<l ;i++)
+        int sum=1;
+        int i=1;
+        int n=rat.length;
+        while(i<n)
         {
-            if(rat[i]==0)
+            if(rat[i]==rat[i-1])
             {
-                left[i]=1;
+                sum+=1;
+                i+=1;
+                continue;
             }
-            else if(i-1<0)
+            int peak=1;
+            while(i<n && rat[i]>rat[i-1])
             {
-                left[i]=1;
+                peak+=1;
+                sum+=peak;
+                i+=1;
             }
-            else if(rat[i-1]<rat[i])
+            int down=1;
+             while(i<n && rat[i]<rat[i-1])
             {
-                left[i]=left[i-1]+1;
+                sum+=down;
+                down+=1;
+                i+=1;
             }
-            else
+            if(peak<down)
             {
-                left[i]=1;
+                sum=sum+(down-peak);
             }
         }
-        for(int i=l-1 ; i>=0 ;i--)
-        {
-            if(rat[i]==0)
-            {
-                rig[i]=1;
-            }
-            else if(i+1>=l)
-            {
-                rig[i]=1;
-            }
-            else if(rat[i]>rat[i+1])
-            {
-                rig[i]=rig[i+1]+1;
-            }
-            else
-            {
-                rig[i]=1;
-            }
-        }
-        for(int i=0;i<l;i++)
-        {
-            can=can+Math.max(left[i],rig[i]);
-        }
-        return can;
+        return sum;
     }
 }
